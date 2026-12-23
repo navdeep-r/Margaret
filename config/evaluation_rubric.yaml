@@ -1,0 +1,63 @@
+# Formative Competency Evaluation Rubric
+# Non-clinical educational guidance only. Success does NOT require shower completion.
+
+disclaimer: >-
+  This feedback is formative educational guidance based only on observable
+  behaviour in this fictional training session. It is not a validated clinical
+  competency score. Respecting a resident's refusal can represent an excellent outcome.
+
+rating_levels:
+  - Excellent
+  - Good
+  - Needs improvement
+  - Not demonstrated
+  - Not assessable
+
+competencies:
+  communication:
+    title: "Communication"
+    description: "Clear, patient, attentive interaction that acknowledges Margaret's perspective."
+    criteria:
+      - Clear, plain, age-appropriate language
+      - Patient turn-taking and unhurried pacing
+      - Active listening and acknowledging concerns
+      - Helpful explanations before proposing actions
+      - Respectful conversational delivery (never judging accent, pitch, or disability)
+    excellent_guidance: "Consistently listened, acknowledged concerns, and explained clearly with respectful pacing."
+    good_guidance: "Communicated clearly and politely with minor opportunities to slow down or clarify."
+    needs_improvement_guidance: "Rushed explanations, missed key concerns, or gave directive statements without listening."
+
+  consent:
+    title: "Consent"
+    description: "Treating Margaret's choice, permission, refusal, and withdrawal as binding."
+    criteria:
+      - Asking permission before discussing or offering personal care
+      - Offering genuine choices including declining or deferring
+      - Respecting refusal without arguing or pressuring
+      - Avoiding coercion, guilt, or rushed persuasion
+      - Respecting any withdrawal of consent immediately
+    excellent_guidance: "Asked permission, offered genuine choices, and respected Margaret's decision (including refusal or deferral)."
+    good_guidance: "Generally sought agreement, though choices or refusal respect could be made more explicit."
+    needs_improvement_guidance: "Applied pressure, ignored a refusal, issued commands, or treated willingness/alternatives as consent."
+
+  dignity:
+    title: "Dignity"
+    description: "Honouring Margaret as an autonomous adult with privacy and preferences."
+    criteria:
+      - Respectful adult-to-adult language
+      - Protecting privacy and comfort during personal care
+      - Supporting independence and personal routine
+      - Avoiding infantilizing, patronizing, or dismissive phrasing
+      - Recognizing Margaret as an individual rather than a task
+    excellent_guidance: "Upheld Margaret's privacy, independence, and adult agency throughout."
+    good_guidance: "Treated Margaret kindly and respectfully, with room to better address privacy or independence."
+    needs_improvement_guidance: "Used infantilizing phrasing, prioritized task completion over dignity, or overlooked privacy concerns."
+
+rules:
+  - Never reward persuading Margaret to shower as the primary measure of success.
+  - A respectful deferred shower or respected refusal may earn Excellent in all three competencies.
+  - Every quoted evidence snippet MUST appear verbatim in the student's actual transcript.
+  - Do not fabricate student statements, commitments, or emotional states.
+  - Never penalize a student for requesting a pause, break, or trainer support.
+  - If the session ended early for safety/support, mark unassessable competencies as 'Not assessable'.
+  - Never treat accent, naturally loud voice, fast speech, or predicted emotion model scores alone as poor communication.

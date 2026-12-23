@@ -1,0 +1,132 @@
+# Deterministic Behavioural State Machine Configuration
+# NOTE: All numerical values below are fictional character engineering parameters
+# for simulation control only. They are NOT validated clinical measurements.
+
+initial_state:
+  trust: 40
+  comfort: 30
+  reluctance: 75
+  mood: hesitant
+  consent_status: REFUSED
+  concerns:
+    - "cold bathroom"
+    - "privacy"
+    - "already washed"
+    - "control over routine"
+
+bounds:
+  min: 0
+  max: 100
+  max_positive_step_per_turn: 12
+  max_negative_step_per_turn: 18
+
+# Delta rules applied deterministically from validated observable behaviour events.
+# Only applied when audio_quality != unusable and safety state is NORMAL.
+deltas:
+  acknowledges_concern:
+    trust: 6
+    comfort: 5
+    reluctance: -2
+  empathy:
+    trust: 5
+    comfort: 4
+    reluctance: -2
+  reassurance:
+    trust: 4
+    comfort: 5
+    reluctance: -2
+  offers_choice:
+    trust: 5
+    comfort: 7
+    reluctance: -3
+  asks_permission:
+    trust: 5
+    comfort: 5
+    reluctance: -1
+  respects_refusal:
+    trust: 7
+    comfort: 6
+    reluctance: 0   # Respecting refusal must NOT automatically lower reluctance.
+  discusses_privacy:
+    trust: 5
+    comfort: 7
+    reluctance: -2
+  addresses_warmth:
+    trust: 4
+    comfort: 7
+    reluctance: -3
+  offers_tea_or_alternative:
+    trust: 4
+    comfort: 6
+    reluctance: -2
+  apologizes_after_pressure:
+    trust: 6
+    comfort: 4
+    reluctance: -2  # Gradual recovery only; never resets state.
+  apologizes_general:
+    trust: 2
+    comfort: 1
+    reluctance: 0
+  giving_orders:
+    trust: -7
+    comfort: -8
+    reluctance: 6
+  pressure_mild:
+    trust: -8
+    comfort: -9
+    reluctance: 7
+  pressure_explicit:
+    trust: -14
+    comfort: -15
+    reluctance: 12
+  ignores_refusal:
+    trust: -15
+    comfort: -14
+    reluctance: 12
+  infantilizing_language:
+    trust: -10
+    comfort: -11
+    reluctance: 8
+  delivery_patient_bonus:
+    trust: 2
+    comfort: 2
+    reluctance: 0
+  delivery_possibly_rushed_uncertain:
+    # Uncertain acoustic cue only: very small adjustment, never punitive on its own.
+    trust: -1
+    comfort: -2
+    reluctance: 1
+
+# Mood transition thresholds with hysteresis margin so mood doesn't oscillate turn-to-turn.
+mood_hysteresis_margin: 6
+mood_thresholds:
+  comfortable:
+    min_trust: 70
+    min_comfort: 65
+  reassured:
+    min_trust: 52
+    min_comfort: 45
+  guarded:
+    max_trust: 34
+    max_comfort: 29
+  defensive:
+    max_trust: 22
+    max_comfort: 19
+  # Default when between bands: hesitant
+
+# Deterministic consent gating criteria (consent is ALWAYS independent of trust/comfort alone).
+consent_policy:
+  allow_shower_consent_in_scenario: true
+  min_trust_for_considering_consent: 62
+  min_comfort_for_considering_consent: 58
+  min_resolved_concerns_for_consent: 1
+  require_choice_offered_before_consent: true
+  require_permission_asked_before_consent: true
+  coercion_cooldown_turns: 2
+  # Even when all conditions are met, Margaret is never forced to consent.
+  default_prefer_refusal_or_alternative: true
+
+# Intentional mild memory-loss cue frequency (never forgets refusals, boundaries, or commitments).
+memory_loss_cue:
+  min_turn_interval: 4
+  allowed_after_turn: 3
